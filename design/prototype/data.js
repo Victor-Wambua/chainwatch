@@ -60,7 +60,7 @@ tx('t6','a4','w1','bridge',4000,'USDS',23996480,'2026-11-18 14:21','bridge(bytes
 tx('t7','a5','w2','exch',4000,'USDS',23996502,'2026-11-18 14:26','transfer');
 tx('t8','a6','w3','w4',3990,'USDS',23996530,'2026-11-18 14:31','transfer');
 const EDGES=['t1','t2','t3','t4','t5','t6','t7','t8'].map(k=>({id:k,from:T[k].from,to:T[k].to,amt:T[k].amt,tx:T[k].hash,time:T[k].time}));
-const GPOS={victim:[70,150],drainer:[230,150],splitter:[390,150],w1:[560,60],w2:[560,150],w3:[560,240],bridge:[730,60],exch:[730,150],w4:[730,240]};
+const GPOS={victim:[80,150],drainer:[270,150],splitter:[460,150],w1:[660,60],w2:[660,150],w3:[660,240],bridge:[860,60],exch:[860,150],w4:[860,240]};
 // activity generator (deterministic)
 let seed=7;const rnd=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff;
 const ACT=[];const kinds=['Transfer in','Transfer out','Token transfer in','Token transfer out','Contract call','Approval'];
@@ -82,7 +82,7 @@ const INTEL=[
 ].map(r=>({id:r[0],type:r[1],subject:r[2],source:r[3],conf:r[5],status:r[6],date:r[7],evidence:r[8],url:r[9]}));
 // contract analysis (synthetic findings; Slither-style detector ids are used only to show the format)
 const REPORTS={
- qyt:{tools:'slither 0.10.x (example), solc 0.8.19, ChainWatch pattern engine 0.0.0-design',mode:'Verified source',
+ qyt:{tools:'slither 0.10.x (example), solc 0.8.19, ChainWatch pattern engine 0.0.0-design',mode:'Source-level analysis',
   matrix:[['Owner / admin role','Yes','EOA 0xb0b...','Ownable.owner() returns EOA','QYT.sol L14'],['Mint','Yes','Owner','mint(address,uint256) onlyOwner, no cap','L88'],['Pause','No','-','No Pausable inheritance or pause selector found',''],['Blacklist / blocklist','Yes','Owner','setBlocked(address,bool)','L120'],['Upgradeable proxy','Yes','Proxy admin: EOA','EIP-1967 admin slot populated','proxy'],['selfdestruct','No','-','Opcode not present in implementation',''],['delegatecall','Yes','Proxy (expected)','Used by proxy forwarding only','proxy'],['Fee / tax setter','Yes','Owner','setFee(uint256) up to 100%','L141'],['Liquidity / withdraw','Unknown','-','Pair LP ownership off-contract','']],
   findings:[
    {id:'F1',det:'unprotected-upgrade',title:'Upgrade path controlled by a single externally owned account',lvl:'high',conf:'high',map:'OWASP SC01 Access Control',plain:'Whoever holds the admin key can replace the contract logic. If the key is stolen or the owner acts in bad faith, rules can change overnight.',code:['function upgradeTo(address impl) external {','  require(msg.sender == admin);   // admin is an EOA','  _setImplementation(impl);'],hl:1,fp:'Normal for early-stage projects that plan to move the admin key to a multisig or timelock. Check announcements for that plan.'},
@@ -91,7 +91,7 @@ const REPORTS={
    {id:'F4',det:'tx-origin',title:'tx.origin used in an authorisation check',lvl:'medium',conf:'high',map:'SWC-115, OWASP SC01',plain:'A malicious contract can trick the owner into authorising an action by calling this function indirectly.',code:['modifier onlyOwnerOrigin() {','  require(tx.origin == owner);','  _;'],hl:1,fp:'Low impact if the modifier is not applied to any state-changing function; it is applied to setBlocked here.'},
    {id:'F5',det:'low-level-calls',title:'Low-level call to an external address',lvl:'low',conf:'medium',map:'OWASP SC06 Unchecked External Calls',plain:'The contract sends ETH with a raw call and checks the result.',code:['(bool ok,) = payable(treasury).call{value: v}("");','require(ok);'],hl:0,fp:'Result is checked. Reported for awareness only.'},
    {id:'F6',det:'solc-version',title:'Compiler version has known issues',lvl:'info',conf:'high',map:'-',plain:'Built with solc 0.8.19, which has published minor bugs not triggered by this code.',code:['pragma solidity ^0.8.19;'],hl:0,fp:'Informational.'}]},
- usds:{tools:'slither 0.10.x (example), solc 0.8.19',mode:'Verified source',
+ usds:{tools:'slither 0.10.x (example), solc 0.8.19',mode:'Source-level analysis',
   matrix:[['Owner / admin role','Yes','3-of-5 multisig','AccessControl ISSUER_ADMIN','USDS.sol L20'],['Mint','Yes','Role MINTER (multisig)','mint() onlyRole','L61'],['Pause','Yes','Role PAUSER (multisig)','pause()','L70'],['Blacklist / blocklist','Yes','Role BLOCKER (multisig)','blacklist()','L75'],['Upgradeable proxy','No','-','Not a proxy',''],['selfdestruct','No','-','',''],['delegatecall','No','-','',''],['Fee / tax setter','No','-','',''],['Liquidity / withdraw','n/a','-','Not applicable to this token type','']],
   findings:[{id:'F1',det:'centralization-risk',title:'Issuer roles can pause, block and mint',lvl:'low',conf:'high',map:'OWASP SC01',plain:'Privileges exist and are held by a multisig. Typical for regulated stablecoins; the risk is that your balance can be frozen.',code:['function blacklist(address a) external onlyRole(BLOCKER) {','  blocked[a] = true;'],hl:1,fp:'Design feature of this token type.'},
    {id:'F2',det:'missing-zero-check',title:'Zero address not rejected in setReserve',lvl:'info',conf:'medium',map:'OWASP SC04 Input Validation',plain:'A configuration function accepts the zero address. Only a trusted role can call it.',code:['function setReserve(address r) external onlyRole(ISSUER_ADMIN) {','  reserve = r;'],hl:1,fp:'Low impact; restricted function.'}]},
