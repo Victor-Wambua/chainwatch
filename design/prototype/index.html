@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChainWatch - design prototype</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B5D57'/%3E%3Cpath d='M7 21l6-9 5 6 7-10' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<div class="ribbon" role="note">Simulated &mdash; design prototype &middot; Synthetic demonstration data &middot; no chain is queried</div>
+<div class="shell">
+ <header class="top">
+  <a class="brand" href="#/" aria-label="ChainWatch home">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--brand)"/><path d="M7 21l6-9 5 6 7-10" stroke="var(--on-brand)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="8" r="2.5" fill="var(--on-brand)"/></svg>
+   <span>ChainWatch</span></a>
+  <form class="gsearch" id="gform" role="search" autocomplete="off">
+   <label class="sr" for="gq">Search address, transaction hash, contract or name</label>
+   <input id="gq" type="text" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list" placeholder="Address, tx hash, contract or name (e.g. treasury.sample.cwtest)" spellcheck="false">
+   <kbd aria-hidden="true">/</kbd>
+   <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+  </form>
+  <span class="chip hide-m" title="Network is a configuration value; MVP targets one EVM network">Ethereum mainnet &middot; chain 1</span>
+  <button class="chip pill-ro" id="roBtn" type="button">Read-only</button>
+  <button class="chip hide-m" id="themeBtn" type="button" aria-pressed="false">Theme</button>
+ </header>
+ <nav class="side" id="side" aria-label="Main"></nav>
+ <div class="nokeys" role="note"><b>Read-only.</b> ChainWatch never asks for private keys or seed phrases and never moves funds. Anyone asking you for them is not ChainWatch.</div>
+ <main id="view" tabindex="-1"></main>
+</div>
+<nav class="bnav" id="bnav" aria-label="Main (mobile)"></nav>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="drawerHost"></div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT" style="margin:0"></h2><button class="btn sm" type="button" data-act="closeDlg" aria-label="Close dialog">Close</button></div><div class="db" id="dlgB"></div><div class="df" id="dlgF"></div></dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

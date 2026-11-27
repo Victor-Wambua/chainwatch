@@ -1,0 +1,79 @@
+/* ChainWatch design tokens (generated from design-tokens.json by tools/tok2css.mjs) */
+:root{
+  --paper: #F5F3EC;
+  --surface: #FFFFFF;
+  --sunken: #ECE9DF;
+  --ink: #181C22;
+  --ink-2: #4A5058;
+  --rule: #D6D2C4;
+  --line-strong: #7C7F85;
+  --brand: #0B5D57;
+  --on-brand: #FFFFFF;
+  --brand-soft: #D5EBE7;
+  --on-brand-soft: #08403C;
+  --ok: #1B6B3A;
+  --ok-soft: #DCEFE2;
+  --warn: #8A5200;
+  --warn-soft: #F8E8C8;
+  --bad: #A3261F;
+  --bad-soft: #F7DAD6;
+  --info: #1F4E8C;
+  --info-soft: #DCE8F7;
+  --focus: #1F4E8C;
+  --chart-a: #0B5D57;
+  --chart-b: #8A5200;
+  --chart-c: #1F4E8C;
+  --font-ui: "Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --font-mono: ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --r-1:3px;--r-2:6px;--r-3:10px;--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper: #0F1316;
+  --surface: #171C21;
+  --sunken: #0B0E10;
+  --ink: #E8EAEC;
+  --ink-2: #A9B0B8;
+  --rule: #2B333A;
+  --line-strong: #6B7680;
+  --brand: #4FC3B5;
+  --on-brand: #04201D;
+  --brand-soft: #123B38;
+  --on-brand-soft: #BFEDE6;
+  --ok: #6FD08F;
+  --ok-soft: #14301F;
+  --warn: #F0B24B;
+  --warn-soft: #3A2A0C;
+  --bad: #FF8A80;
+  --bad-soft: #3E1613;
+  --info: #8DB8F2;
+  --info-soft: #14253D;
+  --focus: #8DB8F2;
+  --chart-a: #4FC3B5;
+  --chart-b: #F0B24B;
+  --chart-c: #8DB8F2;
+}}
+:root[data-theme="dark"]{
+  --paper: #0F1316;
+  --surface: #171C21;
+  --sunken: #0B0E10;
+  --ink: #E8EAEC;
+  --ink-2: #A9B0B8;
+  --rule: #2B333A;
+  --line-strong: #6B7680;
+  --brand: #4FC3B5;
+  --on-brand: #04201D;
+  --brand-soft: #123B38;
+  --on-brand-soft: #BFEDE6;
+  --ok: #6FD08F;
+  --ok-soft: #14301F;
+  --warn: #F0B24B;
+  --warn-soft: #3A2A0C;
+  --bad: #FF8A80;
+  --bad-soft: #3E1613;
+  --info: #8DB8F2;
+  --info-soft: #14253D;
+  --focus: #8DB8F2;
+  --chart-a: #4FC3B5;
+  --chart-b: #F0B24B;
+  --chart-c: #8DB8F2;
+}
