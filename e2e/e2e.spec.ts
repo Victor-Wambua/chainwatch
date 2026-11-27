@@ -160,10 +160,10 @@ test('fund-flow graph has an accessible table twin and trace numbers add up', as
   await expect(page.locator('.graph')).toHaveCount(0);
 });
 
-const MOBILE = { width: 390, height: 844 };
+const MOBILE = { width: 375, height: 812 };
 test.describe('mobile viewport', () => {
   test.use({ viewport: MOBILE, hasTouch: true, isMobile: true });
-  const pages = ['/quick', '/', '/intel', `/report/${C.vault}`, `/address/${fx.accounts.w1}?tab=flow&dir=forward&view=table`, `/token/${C.mint}`, '/developers', '/learn', '/signin'];
+  const pages = ['/quick', '/', '/intel', `/report/${C.vault}`, `/address/${fx.accounts.w1}?tab=flow&dir=forward&view=table`, `/token/${C.mint}`, `/report/${C.open}`, `/report/${C.proxy}`, `/address/${C.vault}`, '/developers', '/learn', '/signin'];
   for (const p of pages) {
     test(`no horizontal overflow and bottom nav on ${p.slice(0, 40)}`, async ({ page }) => {
       await page.goto(p);
