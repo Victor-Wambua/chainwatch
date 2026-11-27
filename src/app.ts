@@ -75,6 +75,10 @@ export function createApp(ctx: Ctx, opts: { log?: Logger; limiter?: RateLimiter 
   // ---------- API (own auth, own limits) ----------
   app.route('/v1', apiRoutes(ctx, limiter) as unknown as Hono<{ Variables: Vars }>);
 
+  app.all('/v1/*', (c) => (c.req.method === 'GET' || c.req.method === 'HEAD'
+    ? c.json({ error: { code: 'not_found', message: 'Unknown endpoint.' } }, 404)
+    : c.json({ error: { code: 'method_not_allowed', message: 'The ChainWatch API is read-only: only GET is supported.' } }, 405, { Allow: 'GET' })));
+
   // ---------- session, csrf, rate limit for HTML ----------
   app.use('*', async (c, next) => {
     const ip = clientIp(c);

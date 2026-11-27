@@ -140,10 +140,4 @@ export const when = (ts: number): string => (ts ? new Date(ts * 1000).toISOStrin
 
 export const STATUS_LABEL: Record<string, string> = { active: 'Active', disputed: 'Disputed', retracted: 'Retracted', expired: 'Expired' };
 export const statusPill = (s: string): string => `<span class="st st-${esc(s)}">${esc(STATUS_LABEL[s] ?? s)}</span>`;
-export const RTYPE_LABEL: Record<string, string> = {
-  'reported-scam-contract': 'Contract reported by a source as abusive',
-  'phishing-domain': 'Look-alike / phishing domain report',
-  'reported-malicious-address': 'Address reported by a source',
-  'known-exploit': 'Reported exploit',
-  'vulnerability-pattern': 'Vulnerability pattern',
-};
+export { RTYPE_LABEL } from '../services/indicators.ts';

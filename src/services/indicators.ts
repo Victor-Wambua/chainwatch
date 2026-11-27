@@ -44,6 +44,15 @@ export interface Indicator {
   counted: boolean;
 }
 
+/** Neutral display labels: a record type names the kind of third-party claim, never a ChainWatch verdict. */
+export const RTYPE_LABEL: Record<string, string> = {
+  'reported-scam-contract': 'Contract reported by a source as abusive',
+  'phishing-domain': 'Look-alike / phishing domain report',
+  'reported-malicious-address': 'Address reported by a source',
+  'known-exploit': 'Reported exploit',
+  'vulnerability-pattern': 'Vulnerability pattern',
+};
+
 export const THRESHOLDS = { top1High: 50, top1Medium: 30, top5Medium: 80, recentUpgradeBlocks: 7200 };
 const lv = (a: Severity, b: Severity): Severity => (SEVERITY_ORDER[a] >= SEVERITY_ORDER[b] ? a : b);
 
@@ -138,7 +147,7 @@ export function computeIndicators(i: IndicatorInput): { indicators: Indicator[];
     out.push({
       id: 'CW-IND-UPGRADEABLE', title: open ? 'Contract logic can be replaced by anyone' : 'Contract logic can be replaced (upgradeable)', level: open ? 'critical' : 'medium', origin: 'analysis', explainer: 'upgradeability', counted: true,
       plain: open ? 'The upgrade function has no access check.' : 'This contract forwards calls to an implementation that an admin can change, so its behaviour can differ in future from what is visible today.',
-      evidence: [...(i.proxy?.admin ? [{ label: 'proxy admin (EIP-1967 slot)', value: i.proxy.admin, origin: 'on-chain' as Origin }] : []), ...(up ? [{ label: 'upgrade capability', value: `${up.whoCanCall}; ${up.evidence}`, origin: 'analysis' as Origin }] : [])],
+      evidence: [...(i.proxy?.isProxy ? [{ label: 'proxy', value: 'implementation reference observed in chain state or code', origin: 'on-chain' as Origin }] : []), ...(i.proxy?.admin ? [{ label: 'proxy admin (EIP-1967 slot)', value: i.proxy.admin, origin: 'on-chain' as Origin }] : []), ...(up ? [{ label: 'upgrade capability', value: `${up.whoCanCall}; ${up.evidence}`, origin: 'analysis' as Origin }] : [])],
       falsePositive: 'Upgradeable contracts are widely used and can be well governed (timelock, multisig).',
     });
   }
@@ -179,7 +188,7 @@ export function computeIndicators(i: IndicatorInput): { indicators: Indicator[];
     const counted = r.status === 'active';
     const level: Severity = !counted ? 'info' : r.confidence === 'high' ? 'high' : r.confidence === 'medium' ? 'medium' : 'low';
     out.push({
-      id: `CW-IND-INTEL-${r.id}`, title: counted ? `A third-party report is linked to this address (${r.rtype.replace(/-/g, ' ')})` : `A third-party report exists but is ${r.status}`, level, origin: 'third-party', explainer: 'threat-intel', counted,
+      id: `CW-IND-INTEL-${r.id}`, title: counted ? `A third-party report is linked to this address (${RTYPE_LABEL[r.rtype] ?? 'report'})` : `A third-party report exists but is ${r.status}`, level, origin: 'third-party', explainer: 'threat-intel', counted,
       plain: `${r.sourceName} states: ${r.summary} ChainWatch has not independently verified this. ${counted ? '' : `Status is ${r.status}, so it is shown for transparency and not counted.`}`,
       evidence: [
         { label: 'source', value: `${r.sourceName}${r.sourceUrl ? ' - ' + r.sourceUrl : ''}`, origin: 'third-party' },
