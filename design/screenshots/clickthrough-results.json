@@ -1,0 +1,640 @@
+{
+ "passed": 126,
+ "total": 126,
+ "consoleErrors": [],
+ "axeCombos": 72,
+ "axeViolations": [],
+ "axeColorContrastNodesChecked": 4724,
+ "checks": [
+  {
+   "n": "ribbon says simulated + synthetic",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "read-only notice visible: no private keys/seed",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "home: invalid input error",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "home: empty input error",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "search ENS-like name -> address page",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "search by token address -> token page",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "valid but unknown address -> not found state",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "tx hash -> tx page",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "suggestions listbox shows",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "arrow selects option",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "suggestion Enter navigates",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "address: tabs present",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "address: multisig indicator with evidence",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "activity filter narrows rows",
+   "ok": true,
+   "x": "36->3"
+  },
+  {
+   "n": "j moves row selection",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "k moves selection back",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "labels show source + evidence + confidence + status",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "flagged address uses \"Indicators observed\" wording",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "no \"criminal\"/\"scammer\"/\"fraudster\" labels anywhere on flagged address",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "report-origin items marked third-party unverified",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "\"what does this mean\" opens explainer",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "token: 6 indicators",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "token: verified chip",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "unverified token: dashed visual chip",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "matrix has 9 capability rows",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "finding expands with code, plain language, false positive note",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "finding has severity + confidence",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "severity filter high -> 2",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "combined filter -> empty message",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "mark reviewed toggles",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "report stamp has sha256 inputs hash",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "unverified report discloses partial coverage",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "graph has 9 nodes",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "graph has aria-label summary",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "alt table lists all 8 transfers",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "trace forward from splitter -> 6 hops",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "trace summary computes shares (33.3%)",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "trace back from B4 -> 4 hops",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "node activates by keyboard",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "reset restores 8 rows",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "table-only mode hides graph",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "intel: 10 records",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "filter retracted -> 1",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "text filter",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "intel empty state",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "drawer shows disputed notice",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "dispute form validates",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "dispute submit shows simulated success",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "retracted notice",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "Esc closes drawer",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "investigations list 3",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "new inv validates title",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "new investigation created",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "timeline has 7 items",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "empty note error",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "note added -> 8",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "attachment: bad type rejected",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "attachment: valid accepted",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "\"e\" opens export dialog",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "export stamp: chain id, block, tools, sha256",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "JSON export is valid + has stamp + classification",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "HTML export downloads",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "PDF path is labelled simulated",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "add-to-investigation requires note",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "add-to-investigation success",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "keys list shows revoked + active",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "keys are read-only scope",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "key name validated",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "secret shown once",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "new key in table (prefix only)",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "revoke flow",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "usage chart + data table",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "rate limit reached message",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "try-it validates key",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "try-it returns simulated JSON",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "learn filter",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "explainer has 5 sections",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "states gallery",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "signin validation",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "signin wrong code",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "\"/\" focuses search",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "\"g i\" goes to investigations",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "\"?\" opens shortcuts",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "read-only dialog",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "Esc closes dialog",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "theme toggle",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "skip link first in tab order",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "mobile: home redirects to Quick check",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "mobile: bottom nav visible, targets >=44px",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "mobile: read-only notice still visible",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: empty error",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: incomplete error",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: not-address error",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: loading state",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: QYT verdict \"Many risk indicators observed\"",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: not proof / not advice disclaimer",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: 3 plain-language items",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: limits disclosed",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: never uses accusatory words",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: unverified warns source not published",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: multisig contract without report is handled",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: wallet address -> redirect message",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: unknown -> not in demo dataset",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "quick: rate-limit state",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "mobile no horizontal page scroll: quick",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: home",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: address/treasury",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: address/drainer",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: token/qyt",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: token/ovt",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: report/qyt",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: report/ovt",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: tx/t3",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: intel",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: investigations",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: investigation/INV-2026-014",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: developers",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: learn",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: learn/mint",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: states",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: signin",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile no horizontal page scroll: more",
+   "ok": true,
+   "x": 0
+  },
+  {
+   "n": "mobile: finding expands",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "mobile: tx defaults to accessible table",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "axe-core: zero violations (wcag2a/aa/21aa/22aa + best-practice) across 72 route/theme/viewport combos",
+   "ok": true,
+   "x": "[]"
+  },
+  {
+   "n": "no console errors",
+   "ok": true,
+   "x": ""
+  }
+ ]
+}

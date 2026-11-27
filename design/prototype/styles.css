@@ -160,3 +160,5 @@ dialog .db{padding:14px 16px}dialog .df{padding:10px 16px;border-top:1px solid v
  .chip{height:32px}.hero h1{font-size:22px}
 }
 @media print{.ribbon,nav.side,header.top,.bnav,.nokeys,.no-print{display:none}.shell{display:block}main{padding:0}}
+@media (max-width:860px){kbd{display:none}}
+.tl-list li{margin:2px 0}.tl-list a{display:inline-block;padding:4px 0;min-height:24px}
