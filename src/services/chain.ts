@@ -62,7 +62,7 @@ export async function addressSummary(c: Ctx, addr: string, block?: number): Prom
 }
 
 export interface TxRow { hash: string; block: number; ts: number; from: string; to: string | null; value: string; selector: string | null; status: number; contractCreated: string | null }
-const mapTx = (r: any): TxRow => ({ hash: r.hash, block: r.block, ts: r.ts, from: r.from_addr, to: r.to_addr, value: r.value, selector: r.selector, status: r.status, contractCreated: r.contract_created }); // eslint-disable-line @typescript-eslint/no-explicit-any
+const mapTx = (r: any): TxRow => ({ hash: r.hash, block: r.block, ts: r.ts, from: r.from_addr, to: r.to_addr, value: r.value, selector: r.selector, status: r.status, contractCreated: r.contract_created });  
 
 export function addressTxs(c: Ctx, addr: string, upTo: number, limit = 50, offset = 0): { rows: TxRow[]; total: number } {
   const a = normAddr(addr);
@@ -72,7 +72,7 @@ export function addressTxs(c: Ctx, addr: string, upTo: number, limit = 50, offse
 }
 
 export interface TransferRow { txHash: string; block: number; ts: number; token: string; from: string; to: string; amount: string; standard: string }
-const mapTr = (r: any): TransferRow => ({ txHash: r.tx_hash, block: r.block, ts: r.ts, token: r.token, from: r.from_addr, to: r.to_addr, amount: r.amount, standard: r.standard }); // eslint-disable-line @typescript-eslint/no-explicit-any
+const mapTr = (r: any): TransferRow => ({ txHash: r.tx_hash, block: r.block, ts: r.ts, token: r.token, from: r.from_addr, to: r.to_addr, amount: r.amount, standard: r.standard });  
 
 export function addressTransfers(c: Ctx, addr: string, upTo: number, limit = 50, offset = 0): { rows: TransferRow[]; total: number } {
   const a = normAddr(addr);

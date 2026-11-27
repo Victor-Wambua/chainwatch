@@ -7,7 +7,7 @@ import { RULES, RULESET_VERSION } from './rules.ts';
 import type { Analysis, Capability, Finding, MatrixRow } from './types.ts';
 import { CAPABILITY_LABELS } from './types.ts';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 type N = any;
 
 const parserVersion = '0.20.2';

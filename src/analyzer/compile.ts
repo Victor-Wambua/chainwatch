@@ -31,7 +31,7 @@ export function compileSource(source: string, opts: { fileName?: string; runs?: 
       }
       resolve({ ok: errors.length === 0, solcVersion: m.version ?? BUNDLED_SOLC, contracts, errors });
     });
-    w.once('error', (e) => { clearTimeout(timer); resolve({ ok: false, solcVersion: BUNDLED_SOLC, contracts: [], errors: [String(e.message)] }); });
+    w.once('error', (e: Error) => { clearTimeout(timer); resolve({ ok: false, solcVersion: BUNDLED_SOLC, contracts: [], errors: [String(e.message)] }); });
   });
 }
 

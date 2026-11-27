@@ -27,7 +27,7 @@ export const can = (role: Actor, p: Permission): boolean => MATRIX[role].include
 export const MFA_REQUIRED: Role[] = ['org_admin', 'platform_admin'];
 
 export interface User { id: number; email: string; role: Role; orgId: number | null; totpEnabled: boolean; disabled: boolean }
-const mapUser = (r: any): User => ({ id: r.id, email: r.email, role: r.role, orgId: r.org_id, totpEnabled: !!r.totp_enabled, disabled: !!r.disabled }); // eslint-disable-line @typescript-eslint/no-explicit-any
+const mapUser = (r: any): User => ({ id: r.id, email: r.email, role: r.role, orgId: r.org_id, totpEnabled: !!r.totp_enabled, disabled: !!r.disabled });  
 
 const Email = z.string().trim().toLowerCase().email().max(200);
 
@@ -133,7 +133,7 @@ export function deleteAccount(c: Ctx, userId: number): void {
 
 // ---------------- API keys ----------------
 export interface ApiKey { id: number; userId: number; name: string; prefix: string; scopes: string[]; ratePerMin: number; expiresAt: string | null; revokedAt: string | null; lastUsedAt: string | null; createdAt: string }
-const mapKey = (r: any): ApiKey => ({ id: r.id, userId: r.user_id, name: r.name, prefix: r.prefix, scopes: JSON.parse(r.scopes), ratePerMin: r.rate_per_min, expiresAt: r.expires_at, revokedAt: r.revoked_at, lastUsedAt: r.last_used_at, createdAt: r.created_at }); // eslint-disable-line @typescript-eslint/no-explicit-any
+const mapKey = (r: any): ApiKey => ({ id: r.id, userId: r.user_id, name: r.name, prefix: r.prefix, scopes: JSON.parse(r.scopes), ratePerMin: r.rate_per_min, expiresAt: r.expires_at, revokedAt: r.revoked_at, lastUsedAt: r.last_used_at, createdAt: r.created_at });  
 
 export const API_SCOPES = ['read:address', 'read:contract', 'read:tx', 'read:indicators', 'read:reports'] as const;
 

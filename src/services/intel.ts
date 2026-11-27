@@ -39,7 +39,7 @@ const FORBIDDEN_LABEL = /\b(criminal|scammer|fraudster|thief|guilty|convicted)\b
 
 export interface IntelRow extends IntelRef { subject: string; subjectKind: string; reviewState: string; createdAt: string; updatedAt: string; history?: { ts: string; actor: string; change: string; reason: string }[] }
 
-const map = (r: any): IntelRow => ({ // eslint-disable-line @typescript-eslint/no-explicit-any
+const map = (r: any): IntelRow => ({  
   id: r.id, rtype: r.rtype, subject: r.subject, subjectKind: r.subject_kind, title: r.title, summary: r.summary, sourceName: r.source_name, sourceUrl: r.source_url, evidenceUrl: r.evidence_url,
   evidenceNote: r.evidence_note, confidence: r.confidence, status: r.status, reviewState: r.review_state, dataClass: r.data_class, asOf: r.as_of, createdAt: r.created_at, updatedAt: r.updated_at,
 });

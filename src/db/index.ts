@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { SCHEMA, SCHEMA_VERSION } from './schema.ts';
 
-export type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+export type Row = Record<string, any>;  
 type Param = string | number | bigint | null | Uint8Array;
 
 /** Thin repository facade over node:sqlite. All values are bound parameters (no string interpolation of data). */
