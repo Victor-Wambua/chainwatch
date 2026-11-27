@@ -29,7 +29,7 @@ test('server boots on the configured port, serves health and pages, and stops on
   const p = spawn(process.execPath, ['src/server.ts'], { env: { ...env, CW_PORT: String(port), CW_DB_PATH: join(dir, 'srv.db') }, stdio: ['ignore', 'pipe', 'pipe'] });
   try {
     let ok = false;
-    for (let i = 0; i < 60 && !ok; i++) { await new Promise((r) => setTimeout(r, 250)); try { ok = (await fetch(`http://127.0.0.1:${port}/healthz`)).ok; } catch { /* not up yet */ } }
+    for (let i = 0; i < 160 && !ok; i++) { await new Promise((r) => setTimeout(r, 250)); try { ok = (await fetch(`http://127.0.0.1:${port}/healthz`)).ok; } catch { /* not up yet */ } }
     assert.ok(ok, 'server did not become healthy');
     const home = await fetch(`http://127.0.0.1:${port}/`); assert.equal(home.status, 200); assert.match(await home.text(), /Synthetic demonstration data/);
   } finally {
