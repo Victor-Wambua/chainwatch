@@ -13,7 +13,7 @@ import { layout, type PageCtx } from './web/layout.ts';
 import * as V from './web/views.ts';
 import * as V2 from './web/views2.ts';
 import { addressSummary, addressTxs, addressTransfers, counterparties, holders as getHolders, getTx, networkActivity, readToken } from './services/chain.ts';
-import { buildContractReport, submitSource, type ContractReport } from './services/contract.ts';
+import { buildContractReport, submitSource, latestSource, type ContractReport } from './services/contract.ts';
 import { traceFunds, TRACE_DEFAULTS } from './services/trace.ts';
 import * as intel from './services/intel.ts';
 import * as inv from './services/investigations.ts';
@@ -191,6 +191,11 @@ export function createApp(ctx: Ctx, opts: { log?: Logger; limiter?: RateLimiter 
     return page(c, 'quick', 'Quick check result', V.quickResult(rep, !rep.isContract));
   });
 
+  const latestSourceOf = (a: string): boolean => {
+    const r = latestSource(ctx, a);
+    return !!r && (r.verification === 'verified_full' || r.verification === 'verified_partial');
+  };
+
   // address
   app.get('/address/:a', async (c) => {
     const a = c.req.param('a');
@@ -207,10 +212,12 @@ export function createApp(ctx: Ctx, opts: { log?: Logger; limiter?: RateLimiter 
     const depth = Math.max(1, Math.min(8, Number(c.req.query('depth')) || TRACE_DEFAULTS.maxDepth));
     const view = c.req.query('view') === 'table' ? 'table' : 'graph';
     const trace = tab === 'flow' && c.req.query('dir') ? traceFunds(ctx, addr, { direction: dir, asset, maxDepth: depth, upTo: sum.blockHeight }) : null;
+    const traceInfo: V.NodeInfo = new Map();
+    if (trace) for (const n of trace.nodes) { const code = await ctx.rpc.getCode(n.address, sum.blockHeight); const isC = code !== '0x'; traceInfo.set(n.address, { contract: isC, unverified: isC && !latestSourceOf(n.address) }); }
     const invs = c.get('user') ? inv.listInvestigations(ctx, c.get('user')!.id).map((i) => ({ id: i.id, title: i.title })) : [];
     return page(c, 'home', `Address ${addr.slice(0, 10)}`, V.addressPage({
       sum, tab, rep, txs, transfers, cps: counterparties(ctx, addr, sum.blockHeight), intel: intel.listIntel(ctx, { q: addr }, 50).filter((r) => r.subject === addr), syn: synthetic,
-      decimalsOf: dm.dec, symbolOf: dm.sym, csrf: c.get('csrf'), canInvestigate: !!c.get('user'), invs, trace, traceForm: { dir, asset, depth }, view,
+      decimalsOf: dm.dec, symbolOf: dm.sym, csrf: c.get('csrf'), canInvestigate: !!c.get('user'), invs, trace, traceForm: { dir, asset, depth }, view, traceInfo,
     }));
   });
 

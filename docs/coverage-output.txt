@@ -1,0 +1,186 @@
+
+> chainwatch@0.1.0 coverage
+> c8 --all --reporter=text --reporter=json-summary --reports-dir=coverage --include='src/**' node --test --test-concurrency=1 test/*.test.ts
+
+✔ golden corpus: benign_delegatecall_fixed.sol (51.374292ms)
+✔ golden corpus: benign_fee_capped.sol (9.631ms)
+✔ golden corpus: benign_init_guarded.sol (5.43875ms)
+✔ golden corpus: benign_modern_arith.sol (10.888959ms)
+✔ golden corpus: benign_overflow_safemath.sol (18.709459ms)
+✔ golden corpus: benign_owner_guarded.sol (8.5175ms)
+✔ golden corpus: benign_plain_token.sol (15.169375ms)
+✔ golden corpus: benign_reentrancy.sol (15.414667ms)
+✔ golden corpus: benign_reentrancy_guard.sol (11.627959ms)
+✔ golden corpus: benign_selfdestruct_owner.sol (6.833042ms)
+✔ golden corpus: benign_txorigin.sol (6.085083ms)
+✔ golden corpus: benign_unchecked_call.sol (3.475833ms)
+✔ golden corpus: hard_custom_auth.sol (6.89475ms)
+✔ golden corpus: hard_reentrancy_cross_function.sol (6.478041ms)
+✔ golden corpus: hard_trusted_receiver.sol (3.968959ms)
+✔ golden corpus: priv_blacklist_pause.sol (10.698375ms)
+✔ golden corpus: priv_fee_uncapped.sol (2.999375ms)
+✔ golden corpus: priv_liquidity_controls.sol (4.906417ms)
+✔ golden corpus: priv_mint_owner.sol (4.311625ms)
+✔ golden corpus: priv_upgradeable.sol (14.2725ms)
+✔ golden corpus: vuln_delegatecall_user.sol (1.739375ms)
+✔ golden corpus: vuln_init_open.sol (0.989375ms)
+✔ golden corpus: vuln_mint_open.sol (2.272333ms)
+✔ golden corpus: vuln_overflow_legacy.sol (6.172417ms)
+✔ golden corpus: vuln_owner_open.sol (1.67275ms)
+✔ golden corpus: vuln_pause_open.sol (0.538125ms)
+✔ golden corpus: vuln_reentrancy.sol (6.964042ms)
+✔ golden corpus: vuln_selfdestruct_open.sol (2.251291ms)
+✔ golden corpus: vuln_txorigin.sol (3.85175ms)
+✔ golden corpus: vuln_unchecked_call.sol (2.126709ms)
+✔ golden corpus: vuln_upgrade_open.sol (1.118584ms)
+✔ every corpus file has an expectation and every rule has a vulnerable and a benign case (0.270459ms)
+✔ every rule has explanation, false-positive note and taxonomy (0.044417ms)
+✔ findings carry severity, confidence, excerpt with the line and plain-language text (3.323208ms)
+✔ legacyPragma only fires when the compiler is bounded below 0.8 (0.06425ms)
+✔ parse failure is reported, not thrown (1.225ms)
+✔ matrix always lists all nine capabilities (10.332292ms)
+✔ capability matrix reports who can call (6.749333ms)
+✔ inheritance hints are reported without resolving imports (0.8715ms)
+✔ bytecode analysis finds selectors and states what is not covered (0.444ms)
+✔ bytecode scanner: selfdestruct/delegatecall opcodes and metadata skipping (0.041666ms)
+✔ EIP-1167 minimal proxy is recognised (0.052875ms)
+✔ selector helper matches known ERC-20 selector (0.0965ms)
+✔ verification: full match, partial match (file name changes metadata), mismatch, compile failure, unsupported compiler (3450.914541ms)
+✔ verification masks immutables (plain token has an immutable) (856.4335ms)
+✔ API key secret is returned once, stored only as a hash, prefix shown (6451.986791ms)
+✔ authentication: missing, malformed, unknown, revoked and expired keys get 401 (37.798458ms)
+✔ scopes are enforced per endpoint (36.466959ms)
+✔ per-key rate limit: 429 with Retry-After, headers on success, independent keys, usage recorded (63.542834ms)
+✔ endpoints: shape, block pinning, validation errors, errors never leak internals (155.715083ms)
+✔ API is read-only: no write verbs, no session-cookie auth (61.002542ms)
+✔ OpenAPI document is valid-shaped and covers every routed endpoint (55.277625ms)
+✔ key limit per user and name validation (36.070792ms)
+✔ AUTHZ MATRIX: every protected route x every role (6603.544917ms)
+✔ MATRIX data structure: privileges only widen along the intended roles (0.093833ms)
+✔ MFA: admin roles cannot use privileged pages until TOTP is verified; wrong code rejected; correct code unlocks (61.671459ms)
+✔ MFA: an admin without enrolment is sent to enrol and treated as a visitor meanwhile (60.533125ms)
+✔ TOTP matches the RFC 6238 test vector and tolerates one step of drift only (0.1975ms)
+✔ IDOR: users cannot read, change, export or download another user's investigation (65.446333ms)
+✔ org admin can manage only own-org users and cannot grant admin roles (89.891958ms)
+✔ CSRF: state-changing requests without a valid token are refused (60.944625ms)
+✔ sessions: expire, are destroyed on sign-out, and password change revokes them (148.8915ms)
+✔ login: generic error, lock-out after 5 failures, password policy, duplicate email (196.412708ms)
+✔ account deletion removes personal data but keeps the audit chain valid (38.129875ms)
+✔ TOTP seed is encrypted at rest and still verifies; tampering or wrong key fails (36.107ms)
+✔ CLI: seed loads the synthetic chain, is idempotent, and create-admin/audit-verify work (7673.275833ms)
+✔ CLI: live commands refuse to run without an explicit RPC URL, and seed refuses with one (574.772333ms)
+✔ server boots on the configured port, serves health and pages, and stops on SIGTERM (6637.94975ms)
+✔ optional Slither adapter: off by default; with a stub binary it parses JSON; never merged into verdicts (266.404459ms)
+✔ verdict rule: many = any critical or >=3 high; some = >=1 high or >=2 medium; else few (0.732125ms)
+✔ unverified source: none/mismatch -> medium; partial -> info; full -> not observed (94.783167ms)
+✔ concentration thresholds (boundaries) and caveat when index incomplete (79.255167ms)
+✔ privileged mint: open = critical, owner active = high, renounced = info, bytecode-only = medium (156.517959ms)
+✔ admin permissions: medium for blocklist+pause (capability), high with uncapped fee, critical when open (125.325583ms)
+✔ proxy: upgradeable (medium), implementation changed (medium / high when recent and repeated) (60.363667ms)
+✔ vulnerable patterns follow the worst finding; low-confidence findings are ignored (36.096334ms)
+✔ third-party reports: active counted by confidence; disputed/retracted shown but not counted (10.220084ms)
+✔ every indicator has explanation, evidence, false-positive note, explainer and origin; no accusatory wording (15.90225ms)
+✔ determinism: identical input gives identical output (17.28925ms)
+✔ fixture chain end-to-end verdicts (6209.149458ms)
+✔ detects seed phrases (12 and 24 words, mixed case/punctuation/newlines) (0.8695ms)
+✔ detects raw private keys, extended keys and WIF (0.308209ms)
+✔ 0x+64 hex is accepted only where a transaction hash is legitimate (0.087333ms)
+✔ does not flag normal input (0.06775ms)
+✔ scanFields walks nested bodies, skips password fields, honours tx-hash fields (0.137292ms)
+✔ integration: pasted seed/key is rejected on every free-text form, never stored, logged or echoed (6754.065208ms)
+✔ integration: investigation note and attachments cannot smuggle a key; tx hash in search still works (42.365375ms)
+✔ XSS: user-controlled strings are escaped everywhere they render (7423.492125ms)
+✔ security headers and no inline scripts (49.09025ms)
+✔ SQL injection strings are inert (parameterised queries) (40.228209ms)
+✔ upload limits: size, extension, magic bytes, content type (71.901667ms)
+✔ source submission limits: oversize rejected before compile; wrong-compiler/garbage handled (870.523416ms)
+✔ source submission: exact source verifies and replaces "bytecode only" for an unverified contract (947.307417ms)
+✔ rate limits: quick check per hour, sign-in attempts, anonymous requests per minute (332.137041ms)
+✔ intel import: CSV and JSON, validation per row, pending until approved, size limit, admin only (63.66225ms)
+✔ intel moderation: approve, status changes need a reason, history and audit recorded, disputes stored (38.475083ms)
+✔ intel validation: evidence rule, address subject, neutral wording (0.364541ms)
+✔ audit log hash chain detects tampering (45.664583ms)
+✔ neutral wording: no accusation or advice terms on explorer, quick check, report, intel and API output (73.831625ms)
+✔ paid features are off by default; free tier notice and no checkout surface (19.695042ms)
+✔ health endpoint and 404/500 pages (10.682458ms)
+✔ HttpTransport speaks JSON-RPC to a local server, rate-limits, maps errors and caches in RpcClient (667.58375ms)
+✔ HTTP transport surfaces HTTP errors (12.255084ms)
+✔ app degrades to a safe error page when the chain provider fails (10.918ms)
+✔ quick check flows: input validation, wallet, unknown contract, verdict wording (6648.46875ms)
+✔ search routing and explorer pages show data origin, verification and coverage (38.347083ms)
+✔ report page: matrix, findings with excerpts and false-positive notes, filters, coverage, stamp (74.412584ms)
+✔ signed-in flow: sign up, save report to investigation, mark finding reviewed, export, settings export (115.29125ms)
+✔ learn pages: every topic referenced by a rule or indicator exists with five parts (13.672791ms)
+✔ utilities (1.016709ms)
+✔ RPC adapter refuses every write/sign/admin method before any transport is reached (1.767125ms)
+✔ HTTP transport also refuses write methods and never opens a socket for them (0.278167ms)
+✔ the fixture chain itself does not implement write methods (-32601) (10.304625ms)
+✔ read methods work through the adapter on the synthetic chain (8.725959ms)
+✔ no source file contains a write RPC call, signing library or wallet-connect code (6.491167ms)
+✔ app exposes no state-changing chain route: no route accepts raw transactions or signatures (6664.050375ms)
+✔ forward trace follows value through the synthetic flow and shares add up (6334.605708ms)
+✔ depth, node and edge limits truncate and say so; ceilings are enforced (13.023291ms)
+✔ backward trace and token asset trace; block cut-off respected (11.031667ms)
+✔ chronology: funds are not traced to transfers that happened before they arrived (11.0055ms)
+✔ holders are reconstructed from indexed Transfer events, exclude the zero address, and flag completeness (10.4075ms)
+✔ indexing is idempotent and range-limited (11.554833ms)
+✔ REPRODUCIBILITY: same address + block + inputs give byte-identical reports and the same hash; changes change the hash (103.640333ms)
+✔ REPRODUCIBILITY: investigation exports are identical on repeat, and the hash covers content (77.915458ms)
+ℹ tests 124
+ℹ suites 0
+ℹ pass 124
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80728.919709
+---------------------|---------|----------|---------|---------|-------------------------------------
+File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                   
+---------------------|---------|----------|---------|---------|-------------------------------------
+All files            |   98.17 |    83.34 |   97.46 |   98.17 |                                     
+ src                 |   96.52 |    79.92 |   97.82 |   96.52 |                                     
+  app.ts             |   97.25 |    78.78 |     100 |   97.25 | 345-348,377-382,456-457,525-528     
+  cli.ts             |   91.83 |       65 |     100 |   91.83 | 29-31,40                            
+  config.ts          |     100 |    94.44 |     100 |     100 | 56                                  
+  context.ts         |     100 |    93.33 |     100 |     100 | 12                                  
+  ctx.ts             |       0 |        0 |       0 |       0 | 1-9                                 
+  server.ts          |     100 |      100 |     100 |     100 |                                     
+  util.ts            |     100 |       86 |     100 |     100 | 16,23-24,49,56-58,81                
+ src/analyzer        |   98.76 |    83.81 |     100 |   98.76 |                                     
+  bytecode.ts        |     100 |    91.48 |     100 |     100 | 71,102,117-119                      
+  compile-worker.ts  |   90.47 |    33.33 |     100 |   90.47 | 20-21                               
+  compile.ts         |      99 |    81.48 |     100 |      99 | 54                                  
+  rules.ts           |     100 |      100 |     100 |     100 |                                     
+  slither-adapter.ts |     100 |    84.61 |     100 |     100 | 25-26                               
+  source.ts          |   97.72 |    83.38 |     100 |   97.72 | 92-94,103-105,107,337-339           
+  types.ts           |     100 |      100 |     100 |     100 |                                     
+ src/api             |   98.71 |    85.71 |     100 |   98.71 |                                     
+  openapi.ts         |     100 |      100 |     100 |     100 |                                     
+  v1.ts              |   98.14 |    85.07 |     100 |   98.14 | 104-105                             
+ src/chain           |   96.13 |    84.37 |   95.23 |   96.13 |                                     
+  fakechain.ts       |   95.63 |    82.75 |   94.73 |   95.63 | 247-258                             
+  indexer.ts         |   92.72 |    74.07 |     100 |   92.72 | 40-43                               
+  rpc.ts             |   98.52 |    93.47 |      95 |   98.52 | 98-99                               
+ src/db              |   97.85 |    95.45 |     100 |   97.85 |                                     
+  audit.ts           |     100 |      100 |     100 |     100 |                                     
+  index.ts           |   93.02 |       90 |     100 |   93.02 | 36-38                               
+  schema.ts          |     100 |      100 |     100 |     100 |                                     
+ src/security        |   97.35 |     90.8 |   93.33 |   97.35 |                                     
+  keyguard.ts        |   97.46 |    95.55 |     100 |   97.46 | 69-70                               
+  password.ts        |     100 |    84.37 |     100 |     100 | 10,21,29-30,50                      
+  ratelimit.ts       |   91.17 |       90 |      75 |   91.17 | 31-33                               
+ src/services        |   99.08 |    88.06 |   97.29 |   99.08 |                                     
+  auth.ts            |     100 |     95.6 |   95.45 |     100 | 48,86,116,165                       
+  chain.ts           |   97.97 |    70.93 |     100 |   97.97 | 133-135                             
+  contract.ts        |     100 |     90.9 |     100 |     100 | 22-24,38,44,87                      
+  indicators.ts      |     100 |    93.38 |     100 |     100 | 57,121,138,146-150,191              
+  intel.ts           |     100 |    89.41 |     100 |     100 | 33,65,82-83,99,112,117,136-137      
+  investigations.ts  |   95.27 |    87.34 |   92.85 |   95.27 | 61-67                               
+  seed.ts            |     100 |       75 |     100 |     100 | 11-15,29                            
+  trace.ts           |     100 |    88.17 |     100 |     100 | 68,71,78-79,88,92,97,102-103        
+ src/web             |   99.63 |    76.88 |   98.21 |   99.63 |                                     
+  layout.ts          |     100 |       75 |     100 |     100 | 58-90,106,122,134-135,139-142       
+  learn.ts           |     100 |      100 |     100 |     100 |                                     
+  views.ts           |     100 |    74.92 |     100 |     100 | ...,255-257,268,276,282,287,290,301 
+  views2.ts          |   97.22 |    87.93 |    92.3 |   97.22 | 71-72                               
+---------------------|---------|----------|---------|---------|-------------------------------------

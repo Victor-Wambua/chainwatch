@@ -106,7 +106,7 @@ export function labelsTab(intel: IntelRow[], syn: boolean): string {
 
 export interface AddressPageData {
   sum: AddressSummary; tab: string; rep: ContractReport | null; txs: { rows: TxRow[]; total: number }; transfers: { rows: TransferRow[]; total: number }; cps: Counterparty[];
-  intel: IntelRow[]; syn: boolean; decimalsOf: (t: string) => number; symbolOf: (t: string) => string; csrf: string; canInvestigate: boolean; invs: { id: number; title: string }[]; trace: TraceResult | null; traceForm: { dir: string; asset: string; depth: number }; view: string;
+  intel: IntelRow[]; syn: boolean; decimalsOf: (t: string) => number; symbolOf: (t: string) => string; csrf: string; canInvestigate: boolean; invs: { id: number; title: string }[]; trace: TraceResult | null; traceForm: { dir: string; asset: string; depth: number }; view: string; traceInfo?: NodeInfo;
 }
 
 export function addressPage(d: AddressPageData): string {
@@ -118,7 +118,7 @@ export function addressPage(d: AddressPageData): string {
   else if (d.tab === 'transfers') body = `<p class="hint">${d.transfers.total} token transfers (ERC-20 and ERC-721 Transfer events) in the indexed range.</p>${transferTable(d.transfers.rows, d.decimalsOf, d.symbolOf)}`;
   else if (d.tab === 'counterparties') body = d.cps.length ? `<div class="tw"><table class="stack"><thead><tr><th>Address</th><th class="num">Txs</th><th class="num">Sent to</th><th class="num">Received from</th></tr></thead><tbody>${d.cps.map((c) => `<tr><td data-l="Address">${addr(c.address)}</td><td data-l="Txs" class="num">${c.txs}</td><td data-l="Sent to" class="num">${eth(c.sentWei)}</td><td data-l="Received from" class="num">${eth(c.receivedWei)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No counterparties in the indexed range.</div>';
   else if (d.tab === 'labels') body = labelsTab(d.intel, d.syn);
-  else if (d.tab === 'flow') body = flowSection(s.address, d.trace, d.traceForm, d.view);
+  else if (d.tab === 'flow') body = flowSection(s.address, d.trace, d.traceForm, d.view, d.traceInfo);
   else {
     body = `<div class="grid g-main"><div class="card"><h2>Summary</h2><dl class="kv"><dt>Balance (native)</dt><dd>${eth(s.balanceWei)}</dd><dt>Transactions sent</dt><dd>${s.txCount}</dd><dt>Type</dt><dd>${s.kind === 'contract' ? 'Contract' : 'Wallet (externally owned)'}</dd>${s.kind === 'contract' ? `<dt>Code size</dt><dd>${s.codeSize} bytes</dd><dt>Code hash</dt><dd class="addr">${esc(s.codeHash ?? '')}</dd>` : ''}<dt>Block</dt><dd>${s.blockHeight}</dd></dl>
 ${s.kind === 'contract' ? `<p><a class="btn pri" href="/report/${esc(s.address)}">Contract risk report</a> ${s.isToken ? `<a class="btn" href="/token/${esc(s.address)}">Token page</a>` : ''}</p>` : ''}
@@ -198,7 +198,9 @@ ${findings.length ? findings.map((f) => findingCard(f, d.reviewed.has(f.ruleId),
 }
 
 // ---------------- tx + flow ----------------
-export function flowGraphSvg(t: TraceResult, label: (a: string) => string): string {
+export type NodeInfo = Map<string, { contract: boolean; unverified: boolean }>;
+
+export function flowGraphSvg(t: TraceResult, label: (a: string) => string, info: NodeInfo = new Map()): string {
   const byDepth = new Map<number, typeof t.nodes>();
   for (const n of t.nodes) byDepth.set(n.depth, [...(byDepth.get(n.depth) ?? []), n]);
   const pos = new Map<string, { x: number; y: number }>();
@@ -211,16 +213,18 @@ export function flowGraphSvg(t: TraceResult, label: (a: string) => string): stri
     const a = pos.get(e.from), b = pos.get(e.to);
     if (!a || !b) return '';
     const x1 = a.x + 170, y1 = a.y + 22, x2 = b.x, y2 = b.y + 22;
-    return `<path class="ge on" d="M${x1} ${y1} C${x1 + 30} ${y1} ${x2 - 30} ${y2} ${x2} ${y2}"/><text class="gl" x="${(x1 + x2) / 2 - 18}" y="${(y1 + y2) / 2 - 4}">${esc(fmtUnits(BigInt(e.amount), 18, 3))}</text>`;
+    return `<path class="ge" marker-end="url(#arr)" d="M${x1} ${y1} C${x1 + 30} ${y1} ${x2 - 30} ${y2} ${x2} ${y2}"/><text class="gl" x="${(x1 + x2) / 2 - 18}" y="${(y1 + y2) / 2 - 4}">${esc(fmtUnits(BigInt(e.amount), 18, 3))}</text>`;
   }).join('');
   const nodes = t.nodes.map((n) => {
     const p = pos.get(n.address)!;
-    return `<g class="gn ${n.role === 'origin' ? 'on' : ''}" tabindex="0" role="img" aria-label="${esc(`${label(n.address)} depth ${n.depth}, ${n.role}`)}" transform="translate(${p.x} ${p.y})"><rect width="170" height="44" rx="6"/><text x="8" y="18">${esc(label(n.address))}</text><text class="t2" x="8" y="34">${esc(shortAddr(n.address))}</text></g>`;
+    const ni = info.get(n.address);
+    const kind = ni?.contract ? (ni.unverified ? 'unverified contract' : 'contract') : 'wallet';
+    return `<g class="gn ${n.role === 'origin' ? 'on' : ''}${ni?.contract ? ' cont' : ''}${ni?.unverified ? ' unv' : ''}" tabindex="0" role="img" aria-label="${esc(`${label(n.address)}, ${kind}, depth ${n.depth}, ${n.role}`)}" transform="translate(${p.x} ${p.y})"><rect width="170" height="44" rx="${ni?.contract ? 3 : 22}"/><text x="8" y="18">${esc(label(n.address))}</text><text class="t2" x="8" y="34">${esc(shortAddr(n.address))}</text></g>`;
   }).join('');
-  return `<div class="graph"><svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="group" aria-label="Fund flow graph. An accessible table with the same data follows.">${edges}${nodes}</svg></div>`;
+  return `<div class="graph"><svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="group" aria-label="Fund flow graph. An accessible table with the same data follows."><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line-strong)"/></marker></defs>${edges}${nodes}</svg></div>`;
 }
 
-export function flowSection(a: string, t: TraceResult | null, f: { dir: string; asset: string; depth: number }, view: string): string {
+export function flowSection(a: string, t: TraceResult | null, f: { dir: string; asset: string; depth: number }, view: string, info: NodeInfo = new Map()): string {
   const form = `<form method="get" action="/address/${esc(a)}" class="formrow"><input type="hidden" name="tab" value="flow"><div class="field"><label for="dir">Direction</label><select id="dir" name="dir"><option value="forward"${f.dir === 'forward' ? ' selected' : ''}>Forward (where it went)</option><option value="backward"${f.dir === 'backward' ? ' selected' : ''}>Backward (where it came from)</option></select></div><div class="field"><label for="asset">Asset (native or token address)</label><input id="asset" name="asset" value="${esc(f.asset)}" style="width:22em;font-family:var(--font-mono)"></div><div class="field"><label for="depth">Max depth (1-8)</label><input id="depth" name="depth" type="number" min="1" max="8" value="${f.depth}"></div><button class="btn" type="submit">Trace</button></form>`;
   if (!t) return form + '<p>Choose options and press Trace.</p>';
   const lab = (x: string): string => (x === t.start ? 'start address' : shortAddr(x));
@@ -228,7 +232,7 @@ export function flowSection(a: string, t: TraceResult | null, f: { dir: string; 
   const ends = `<h3>End points</h3><table><thead><tr><th>Address</th><th class="num">Amount</th><th class="num">Share of traced</th><th>Why the trace stops</th></tr></thead><tbody>${t.endpoints.map((e) => `<tr><td>${addr(e.address)}</td><td class="num">${esc(fmtUnits(BigInt(e.amount), 18, 6))}</td><td class="num">${e.sharePct.toFixed(2)}%</td><td>${esc(e.reason)}</td></tr>`).join('') || '<tr><td colspan="4">None.</td></tr>'}</tbody></table>`;
   return `${form}<div class="tabs" role="navigation" aria-label="View"><a href="/address/${esc(a)}?tab=flow&dir=${esc(f.dir)}&asset=${esc(f.asset)}&depth=${f.depth}&view=graph"${view === 'graph' ? ' aria-current="page"' : ''}>Graph</a><a href="/address/${esc(a)}?tab=flow&dir=${esc(f.dir)}&asset=${esc(f.asset)}&depth=${f.depth}&view=table"${view === 'table' ? ' aria-current="page"' : ''}>Accessible table</a></div>
 <p>Traced total from ${esc(shortAddr(t.start))}: <b>${esc(fmtUnits(BigInt(t.total), 18, 6))}</b> (${esc(t.options.asset)}); depth limit ${t.options.maxDepth}, node cap ${t.options.maxNodes}, edge cap ${t.options.maxEdges}${t.truncated.length ? `; <b>truncated: ${esc(t.truncated.join(', '))}</b>` : ''}.</p>
-${view === 'graph' ? flowGraphSvg(t, lab) : ''}${table}${ends}<ul class="hint">${t.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`;
+${view === 'graph' ? flowGraphSvg(t, lab, info) : ''}${view === 'graph' ? '<p class="hint">Round nodes are wallets, square nodes are contracts, dashed amber outline = contract without verified source. The table below has the same data.</p>' : ''}${table}${ends}<ul class="hint">${t.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`;
 }
 
 export function txPage(d: { tx: TxRow; transfers: TransferRow[]; fromIndex: boolean; decimalsOf: (t: string) => number; symbolOf: (t: string) => string; syn: boolean }): string {

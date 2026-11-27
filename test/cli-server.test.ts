@@ -38,3 +38,20 @@ test('server boots on the configured port, serves health and pages, and stops on
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('optional Slither adapter: off by default; with a stub binary it parses JSON; never merged into verdicts', async () => {
+  const { runSlither } = await import('../src/analyzer/slither-adapter.ts');
+  const { writeFileSync, chmodSync } = await import('node:fs');
+  assert.equal((await runSlither('', 'x')).ok, false);
+  const stub = join(process.cwd(), `data-test-stub-${process.pid}.sh`);
+  writeFileSync(stub, `#!/bin/sh\necho '{"success":true,"results":{"detectors":[{"check":"reentrancy-eth","impact":"High","confidence":"Medium","description":"stub output"}]}}'\n`);
+  chmodSync(stub, 0o755);
+  try {
+    const r = await runSlither(stub, 'contract A {}');
+    assert.equal(r.ok, true); assert.equal(r.detectors[0].check, 'reentrancy-eth'); assert.match(r.origin, /third-party/);
+    const bad = join(process.cwd(), `data-test-stub2-${process.pid}.sh`);
+    writeFileSync(bad, '#!/bin/sh\necho not-json\n'); chmodSync(bad, 0o755);
+    assert.equal((await runSlither(bad, 'x')).ok, false); rmSync(bad);
+    assert.equal((await runSlither('/nonexistent/slither', 'x')).ok, false);
+  } finally { rmSync(stub, { force: true }); }
+});

@@ -184,3 +184,6 @@ details.find>summary::-webkit-details-marker{display:none}
 .kvtable td:first-child{width:220px;color:var(--ink-2)}
 .shell>.ribbon-hide{display:none}
 body[data-syn=live] .ribbon{background:var(--brand);color:var(--on-brand)}
+
+.gn.cont rect{rx:3px}
+.ge{stroke:var(--line-strong);stroke-width:1.5;fill:none}
