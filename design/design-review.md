@@ -16,7 +16,7 @@
 ## Verification results (executed 2026-11-27)
 - `tools/clickthrough.mjs`: **126/126 checks passed**, desktop 1440x900 and mobile 390x844 (touch), **0 console errors**; includes real file downloads parsed for the stamp, validation states, shortcuts, graph trace arithmetic (33.3% share), unverified/partial disclosure, and a word-filter check that flagged addresses and the quick check never use "criminal/scammer/fraudster/guilty/scam/rug-pull".
 - axe-core: 0 violations in 72 combinations; token contrast 58/58 pairs. Details in accessibility.md.
-- 70+ screenshots in `screenshots/` (desktop and mobile, light and dark) were reviewed; fixes made: graph spacing (labels were clipped), cards stretching in grids, focus outline around the whole main region, duplicate "Verified source" chip, mobile header weight on Quick check, hidden keyboard hints on touch.
+- 63 screenshots in `screenshots/` (desktop and mobile, light and dark) were reviewed; fixes made: graph spacing (labels were clipped), cards stretching in grids, focus outline around the whole main region, duplicate "Verified source" chip, mobile header weight on Quick check, hidden keyboard hints on touch.
 
 ## Honest gaps
 1. **Research gaps:** OECD report not read (403); 52% unconfirmed and likely a July 2024 to June 2025 window; peer scan not fetched; several licences/terms unread (GoPlus, Sourcify data licence, OFAC page, Cloudflare/Ankr/Infura/Base RPC, py-solc-x, npm solc, Slither JSON flag).
