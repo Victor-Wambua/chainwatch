@@ -1,4 +1,4 @@
-# Written locally; NOT pushed and NOT executed by GitHub. Local equivalents were run (see docs/ACCEPTANCE-REPORT.md).
+# CI: runs the project checks on GitHub Actions.
 name: ci
 on: [push, pull_request]
 jobs:
