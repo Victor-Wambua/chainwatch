@@ -49,13 +49,14 @@ export function secretRejected(warning: string): string {
 }
 
 // ---------------- quick check ----------------
-export function quickForm(csrf: string, err?: string): string {
+export function quickForm(csrf: string, err?: string, samples: { token: string; label: string }[] = []): string {
   return `<div class="qc"><h1>Quick check before you buy</h1>
 <p class="sub">Paste a token contract address. We show risk indicators in plain language. This is not proof and not advice.</p>
 <form method="post" action="/quick" novalidate>${csrfField(csrf)}
 <div class="field"><label for="qa">Token contract address</label><input id="qa" class="big" name="q" placeholder="0x..." spellcheck="false" autocomplete="off" maxlength="300" data-keyguard ${err ? 'aria-invalid="true" aria-describedby="qe"' : ''}>${err ? `<div class="err" id="qe" role="alert">${esc(err)}</div>` : ''}</div>
 <div class="hint" id="keywarn" role="alert" hidden></div>
-<button class="btn pri bigbtn" type="submit">Check before I buy</button></form>
+<div class="row"><button class="btn" type="button" data-paste="qa">Paste</button><button class="btn pri bigbtn" type="submit" style="flex:1">Check before I buy</button></div></form>
+${samples.length ? `<p class="hint">Synthetic examples: ${samples.map((x) => `<a class="chip" href="/quick/${esc(x.token)}">${esc(x.label.split(' ')[0])}</a>`).join(' ')}</p>` : ''}
 <p class="hint">Network: one EVM network only. Tokens on other networks (for example Tron) are not covered.</p></div>`;
 }
 
@@ -180,15 +181,15 @@ export function reportPage(d: { rep: ContractReport; sev: string; conf: string; 
     ? `<details class="card" style="margin-top:12px"><summary><b>Submit source for analysis</b></summary><form method="post" action="/report/${esc(r.address)}/source" class="field" style="margin-top:8px">${csrfField(d.csrf)}<label for="src">Solidity source (single file, up to ${d.maxSource} bytes)</label><textarea id="src" name="source" class="srcbox" spellcheck="false" required></textarea><div class="formrow" style="margin-top:8px"><div class="field"><label for="runs">Optimiser runs</label><input id="runs" name="runs" type="number" value="200" min="1" max="100000"></div><div class="field"><label for="opt">Optimiser</label><select id="opt" name="optimize"><option value="0">off</option><option value="1">on</option></select></div><button class="btn pri" type="submit">Recompile and analyse</button></div><p class="hint">Source is recompiled with the bundled compiler and compared with the deployed code. If it cannot be reproduced it is kept as "user-submitted, unverified".</p></form></details>`
     : '';
   return `<h1>Contract risk report ${synBadge(d.syn)}</h1>
-<div class="row"><span class="addr">${esc(r.address)}</span> ${copyBtn(r.address, 'address')} ${verifyMark(r.verification.status)} ${r.token ? `<a href="/token/${esc(r.address)}">${esc(r.token.symbol ?? 'token')} token page</a>` : ''}</div>
+<div class="row sp"><div class="row"><span class="addr">${esc(r.address)}</span> ${copyBtn(r.address, 'address')} ${verifyMark(r.verification.status)} ${r.token ? `<a href="/token/${esc(r.address)}">${esc(r.token.symbol ?? 'token')} token page</a>` : ''}</div><a class="btn pri" href="/report/${esc(r.address)}/json?block=${r.blockHeight}">Export report (JSON)</a></div>
 <p class="hint">${esc(r.verification.detail)}${r.verification.origin === 'fixture-synthetic' ? ' (Fixture source for the synthetic chain.)' : ''}</p>${mode}
 <div class="grid g-main" style="margin-top:12px"><div>
-<div class="card o-derived"><h2>${esc(VERDICT_TEXT[r.verdict])}</h2><p class="hint">Indicators observed, using method ${esc(r.stamp.indicatorVersion)}. Not an audit, not proof, not advice.</p>${indicatorList(r.indicators)}</div>
-<div class="card o-derived" style="margin-top:12px"><h2>Privilege matrix</h2><div class="tw"><table class="matrix"><thead><tr><th>Capability</th><th>Status</th><th>Who can call</th><th>Evidence</th><th>Location</th></tr></thead><tbody>${matrix}</tbody></table></div></div>
+<div class="card o-derived"><h2>Privilege matrix</h2><div class="tw"><table class="matrix"><thead><tr><th>Capability</th><th>Status</th><th>Who can call</th><th>Evidence</th><th>Location</th></tr></thead><tbody>${matrix}</tbody></table></div></div>
+<div class="card o-derived" style="margin-top:12px"><h2>${esc(VERDICT_TEXT[r.verdict])}</h2><p class="hint">Indicators observed, using method ${esc(r.stamp.indicatorVersion)}. Not an audit, not proof, not advice.</p>${indicatorList(r.indicators)}</div>
 ${proxy}${impl}
 <div class="card o-derived" style="margin-top:12px"><h2>Findings (${findings.length} of ${a.findings.length})</h2>
-<div class="filters sevfilter" role="group" aria-label="Filter by severity">${sevs.map((s) => `<a class="btn sm" href="${q(s, d.conf)}" aria-pressed="${d.sev === s}">${s}</a>`).join('')}</div>
-<div class="filters" role="group" aria-label="Filter by confidence">${['all', ...CONFIDENCES].map((s) => `<a class="btn sm" href="${q(d.sev, s)}" aria-pressed="${d.conf === s}">${s === 'all' ? 'any confidence' : s}</a>`).join('')}</div>
+<div class="filters sevfilter" role="group" aria-label="Filter by severity">${sevs.map((s) => `<a class="btn sm" href="${q(s, d.conf)}" ${d.sev === s ? 'aria-current="true"' : ''}>${s}</a>`).join('')}</div>
+<div class="filters" role="group" aria-label="Filter by confidence">${['all', ...CONFIDENCES].map((s) => `<a class="btn sm" href="${q(d.sev, s)}" ${d.conf === s ? 'aria-current="true"' : ''}>${s === 'all' ? 'any confidence' : s}</a>`).join('')}</div>
 ${findings.length ? findings.map((f) => findingCard(f, d.reviewed.has(f.ruleId), d.csrf, r.address, d.user)).join('') : '<p>No findings match this filter.</p>'}</div></div>
 <div><div class="card"><h2>Coverage</h2><p class="hint">Covered</p><ul>${a.coverage.map((c) => `<li>${esc(c)}</li>`).join('')}</ul><p class="hint">Not covered</p><ul>${a.notCovered.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>
 <div class="card" style="margin-top:12px"><h2>False positives and limits</h2><p>Static pattern matching reports shapes, not exploits; each finding lists its own false-positive note. A report with few findings is not an assurance. ChainWatch reports are risk information, not audits and not investment advice.</p></div>

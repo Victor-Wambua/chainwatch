@@ -10,6 +10,10 @@
       else { var ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (x) {} ta.remove(); }
     }
     if (e.target.closest && e.target.closest('[data-print]')) window.print();
+    var pb = e.target.closest && e.target.closest('[data-paste]');
+    if (pb && navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (t) { var i = document.getElementById(pb.getAttribute('data-paste')); if (i) { i.value = t.trim(); i.dispatchEvent(new Event('input')); i.focus(); } }, function () {});
+    }
   });
   // "/" focuses search
   document.addEventListener('keydown', function (e) {

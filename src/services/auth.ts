@@ -1,6 +1,6 @@
 import type { Ctx } from '../ctx.ts';
 import { hashPassword, verifyPassword, passwordProblem, newTotpSecret, verifyTotp } from '../security/password.ts';
-import { randHex, sha256, safeEqual } from '../util.ts';
+import { randHex, sha256, safeEqual, encryptField, decryptField } from '../util.ts';
 import { audit } from '../db/audit.ts';
 import { z } from 'zod';
 
@@ -91,22 +91,23 @@ export const markMfa = (c: Ctx, hash: string): void => { c.db.run('UPDATE sessio
 
 export function beginTotp(c: Ctx, userId: number): string {
   const s = newTotpSecret();
-  c.db.run('UPDATE users SET totp_secret=?, totp_enabled=0 WHERE id=?', s, userId);
+  c.db.run('UPDATE users SET totp_secret=?, totp_enabled=0 WHERE id=?', encryptField(c.cfg.dataKey, s), userId);
   return s;
 }
 export function confirmTotp(c: Ctx, userId: number, code: string): boolean {
   const r = c.db.get('SELECT totp_secret FROM users WHERE id=?', userId);
-  if (!r?.totp_secret || !verifyTotp(r.totp_secret, code)) return false;
+  if (!r?.totp_secret || !verifyTotp(decryptField(c.cfg.dataKey, r.totp_secret), code)) return false;
   c.db.run('UPDATE users SET totp_enabled=1 WHERE id=?', userId);
   audit(c.db, `user:${userId}`, 'auth.mfa_enabled', String(userId), {});
   return true;
 }
 export function checkTotp(c: Ctx, userId: number, code: string): boolean {
   const r = c.db.get('SELECT totp_secret, totp_enabled FROM users WHERE id=?', userId);
-  return !!r?.totp_enabled && !!r.totp_secret && verifyTotp(r.totp_secret, code);
+  return !!r?.totp_enabled && !!r.totp_secret && verifyTotp(decryptField(c.cfg.dataKey, r.totp_secret), code);
 }
 export function totpSecretFor(c: Ctx, userId: number): string | null {
-  return c.db.get<{ totp_secret: string | null }>('SELECT totp_secret FROM users WHERE id=?', userId)?.totp_secret ?? null;
+  const v = c.db.get<{ totp_secret: string | null }>('SELECT totp_secret FROM users WHERE id=?', userId)?.totp_secret;
+  return v ? decryptField(c.cfg.dataKey, v) : null;
 }
 export async function changePassword(c: Ctx, userId: number, current: string, next: string): Promise<string | null> {
   const r = c.db.get('SELECT pass_hash FROM users WHERE id=?', userId);

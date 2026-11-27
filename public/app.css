@@ -178,7 +178,7 @@ details.find>summary::-webkit-details-marker{display:none}
 .right{text-align:right}
 .srcbox{font:12px var(--font-mono);min-height:160px}
 .legend-i{display:inline-block;width:18px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-right:4px}
-.sevfilter button[aria-pressed=true]{background:var(--brand);color:var(--on-brand)}
+.filters a.btn[aria-current=true]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 .hl-row{background:var(--warn-soft)}
 .nav-badge{font-size:11px;border:1px solid var(--line-strong);border-radius:99px;padding:0 6px;margin-left:auto}
 .kvtable td:first-child{width:220px;color:var(--ink-2)}

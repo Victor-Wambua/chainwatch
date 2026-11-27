@@ -11,6 +11,7 @@ export interface Config {
   rpcRps: number;
   paidFeatures: boolean;
   sessionSecret: string;
+  dataKey: string;
   secureCookies: boolean;
   slitherPath: string;
   trustProxy: boolean;
@@ -42,6 +43,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     rpcRps: int(env.CW_RPC_RPS, 2),
     paidFeatures: bool(env.CW_PAID_FEATURES, false),
     sessionSecret: env.CW_SESSION_SECRET ?? randHex(32),
+    dataKey: env.CW_DATA_KEY ?? '',
     secureCookies: bool(env.CW_SECURE_COOKIES, false),
     slitherPath: env.CW_SLITHER_PATH ?? '',
     trustProxy: bool(env.CW_TRUST_PROXY, false),

@@ -168,7 +168,11 @@ export function createApp(ctx: Ctx, opts: { log?: Logger; limiter?: RateLimiter 
   });
 
   // quick check
-  app.get('/quick', (c) => page(c, 'quick', 'Quick check', V.quickForm(c.get('csrf'))));
+  const quickSamples = (): { token: string; label: string }[] => {
+    const fx = (ctx.rpc as unknown as { transportData?: () => { data?: { contracts: Record<string, { address: string; label: string }> } } }).transportData?.()?.data;
+    return synthetic && fx ? ['plain', 'mint', 'open', 'unverified'].map((k) => ({ token: fx.contracts[k].address, label: fx.contracts[k].label })) : [];
+  };
+  app.get('/quick', (c) => page(c, 'quick', 'Quick check', V.quickForm(c.get('csrf'), undefined, quickSamples())));
   app.post('/quick', async (c) => {
     const { fields, secret } = await form(c);
     if (secret) return secretPage(c);

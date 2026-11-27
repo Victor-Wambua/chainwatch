@@ -1,7 +1,7 @@
 /** Source compilation (bundled solc-js, MIT wrapper; compiler is GPL-3.0 - see docs/LICENCES.md) and bytecode verification. */
 import { Worker } from 'node:worker_threads';
 import { createRequire } from 'node:module';
-import { hexToBytes, bytesToHex } from '../util.ts';
+import { hexToBytes, bytesToHex, sha256 } from '../util.ts';
 
 const require = createRequire(import.meta.url);
 export const BUNDLED_SOLC: string = require('solc/package.json').version;
@@ -9,7 +9,19 @@ export const BUNDLED_SOLC: string = require('solc/package.json').version;
 export interface CompiledContract { name: string; runtimeHex: string; creationHex: string; immutables: { start: number; length: number }[] }
 export interface CompileResult { ok: boolean; solcVersion: string; contracts: CompiledContract[]; errors: string[] }
 
-export function compileSource(source: string, opts: { fileName?: string; runs?: number; optimize?: boolean; evmVersion?: string | null; timeoutMs?: number } = {}): Promise<CompileResult> {
+const memo = new Map<string, CompileResult>();
+
+/** Compilation is deterministic, so results are memoised per (source, settings) within a process. */
+export async function compileSource(source: string, opts: { fileName?: string; runs?: number; optimize?: boolean; evmVersion?: string | null; timeoutMs?: number } = {}): Promise<CompileResult> {
+  const key = sha256(JSON.stringify([source, opts.fileName ?? 'Contract.sol', opts.runs ?? 200, opts.optimize ?? false, opts.evmVersion ?? null]));
+  const hit = memo.get(key);
+  if (hit) return hit;
+  const res = await compileUncached(source, opts);
+  if (res.ok || res.errors[0] !== 'compilation timed out') { memo.set(key, res); if (memo.size > 64) memo.delete(memo.keys().next().value as string); }
+  return res;
+}
+
+function compileUncached(source: string, opts: { fileName?: string; runs?: number; optimize?: boolean; evmVersion?: string | null; timeoutMs?: number } = {}): Promise<CompileResult> {
   return new Promise((resolve) => {
     const w = new Worker(new URL('./compile-worker.ts', import.meta.url), {
       workerData: { source, fileName: opts.fileName ?? 'Contract.sol', runs: opts.runs ?? 200, optimize: opts.optimize ?? false, evmVersion: opts.evmVersion ?? null },

@@ -183,3 +183,16 @@ test('account deletion removes personal data but keeps the audit chain valid', a
   const { verifyAuditChain } = await import('../src/db/audit.ts');
   assert.ok(verifyAuditChain(h.ctx.db).ok);
 });
+
+test('TOTP seed is encrypted at rest and still verifies; tampering or wrong key fails', async () => {
+  const { encryptField, decryptField } = await import('../src/util.ts');
+  const h = await harness();
+  const r = await auth.register(h.ctx, 'enc@example.test', 'correct horse battery staple', 'org_admin', 1);
+  const secret = auth.beginTotp(h.ctx, r.user!.id);
+  const stored = h.ctx.db.get('SELECT totp_secret FROM users WHERE id=?', r.user!.id)!.totp_secret as string;
+  assert.ok(stored.startsWith('enc1:')); assert.ok(!stored.includes(secret));
+  assert.ok(auth.confirmTotp(h.ctx, r.user!.id, totpAt(secret, Date.now())));
+  assert.ok(auth.checkTotp(h.ctx, r.user!.id, totpAt(secret, Date.now())));
+  assert.throws(() => decryptField('another key', stored));
+  const t = encryptField('k', 'hello'); assert.equal(decryptField('k', t), 'hello'); assert.throws(() => decryptField('k', t.slice(0, -4) + 'AAAA'));
+});

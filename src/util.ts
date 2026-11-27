@@ -1,4 +1,4 @@
-import { createHash, randomBytes, timingSafeEqual, createHmac } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual, createHmac, createCipheriv, createDecipheriv } from 'node:crypto';
 import { keccak_256 } from '@noble/hashes/sha3.js';
 
 export const sha256 = (s: string | Uint8Array): string => createHash('sha256').update(s).digest('hex');
@@ -67,4 +67,20 @@ export function fmtUnits(v: bigint, decimals: number, maxFrac = 6): string {
   if (decimals === 0) frac = '';
   const w = whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return (neg ? '-' : '') + w + (frac ? '.' + frac : '');
+}
+
+/** AES-256-GCM field encryption for secrets at rest (TOTP seeds). Key material comes from CW_DATA_KEY or a generated key file. */
+export function encryptField(key: string, plain: string): string {
+  const k = createHash('sha256').update(key).digest();
+  const iv = randomBytes(12);
+  const c = createCipheriv('aes-256-gcm', k, iv);
+  const ct = Buffer.concat([c.update(plain, 'utf8'), c.final()]);
+  return `enc1:${iv.toString('base64')}:${c.getAuthTag().toString('base64')}:${ct.toString('base64')}`;
+}
+export function decryptField(key: string, stored: string): string {
+  if (!stored.startsWith('enc1:')) return stored;
+  const [, iv, tag, ct] = stored.split(':');
+  const d = createDecipheriv('aes-256-gcm', createHash('sha256').update(key).digest(), Buffer.from(iv, 'base64'));
+  d.setAuthTag(Buffer.from(tag, 'base64'));
+  return Buffer.concat([d.update(Buffer.from(ct, 'base64')), d.final()]).toString('utf8');
 }
