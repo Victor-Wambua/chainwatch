@@ -1,0 +1,73 @@
+{
+  "_note": "SYNTHETIC corpus authored by the same team that wrote the rules. Expected sets are the rule ids a reviewer would want reported. Metrics derived from this are optimistic.",
+  "vuln_reentrancy.sol": [
+    "CW-VUL-REENT"
+  ],
+  "benign_reentrancy.sol": [],
+  "benign_reentrancy_guard.sol": [],
+  "vuln_unchecked_call.sol": [
+    "CW-VUL-UNCHECKED-CALL"
+  ],
+  "benign_unchecked_call.sol": [],
+  "vuln_txorigin.sol": [
+    "CW-VUL-TXORIGIN"
+  ],
+  "benign_txorigin.sol": [],
+  "vuln_delegatecall_user.sol": [
+    "CW-VUL-DELEGATECALL-USER"
+  ],
+  "benign_delegatecall_fixed.sol": [],
+  "vuln_selfdestruct_open.sol": [
+    "CW-VUL-SELFDESTRUCT-OPEN"
+  ],
+  "benign_selfdestruct_owner.sol": [
+    "CW-PRIV-SELFDESTRUCT"
+  ],
+  "vuln_init_open.sol": [
+    "CW-VUL-INIT-OPEN"
+  ],
+  "benign_init_guarded.sol": [],
+  "vuln_overflow_legacy.sol": [
+    "CW-VUL-OVERFLOW-LEGACY"
+  ],
+  "benign_overflow_safemath.sol": [],
+  "benign_modern_arith.sol": [],
+  "vuln_owner_open.sol": [
+    "CW-ACC-OWNER-OPEN"
+  ],
+  "benign_owner_guarded.sol": [],
+  "vuln_mint_open.sol": [
+    "CW-ACC-MINT-OPEN"
+  ],
+  "priv_mint_owner.sol": [
+    "CW-PRIV-MINT"
+  ],
+  "priv_fee_uncapped.sol": [
+    "CW-PRIV-FEE-UNCAPPED"
+  ],
+  "benign_fee_capped.sol": [],
+  "priv_blacklist_pause.sol": [
+    "CW-PRIV-BLACKLIST",
+    "CW-PRIV-PAUSE"
+  ],
+  "priv_upgradeable.sol": [
+    "CW-PRIV-UPGRADE"
+  ],
+  "priv_liquidity_controls.sol": [
+    "CW-PRIV-LIQUIDITY"
+  ],
+  "vuln_upgrade_open.sol": [
+    "CW-ACC-UPGRADE-OPEN"
+  ],
+  "vuln_pause_open.sol": [
+    "CW-ACC-ADMIN-OPEN"
+  ],
+  "benign_plain_token.sol": [],
+  "hard_reentrancy_cross_function.sol": [
+    "CW-VUL-REENT"
+  ],
+  "hard_trusted_receiver.sol": [],
+  "hard_custom_auth.sol": [
+    "CW-PRIV-MINT"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "corpusFiles": 31,
+  "overall": {
+    "tp": 19,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.95,
+    "recall": 0.95
+  },
+  "rules": [
+    {
+      "id": "CW-VUL-REENT",
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5
+    },
+    {
+      "id": "CW-VUL-UNCHECKED-CALL",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-VUL-TXORIGIN",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-VUL-DELEGATECALL-USER",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-VUL-SELFDESTRUCT-OPEN",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-VUL-INIT-OPEN",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-VUL-OVERFLOW-LEGACY",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-ACC-OWNER-OPEN",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-ACC-MINT-OPEN",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-ACC-UPGRADE-OPEN",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-ACC-ADMIN-OPEN",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-PRIV-MINT",
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-PRIV-PAUSE",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-PRIV-BLACKLIST",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-PRIV-UPGRADE",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-PRIV-FEE-UNCAPPED",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-PRIV-LIQUIDITY",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    },
+    {
+      "id": "CW-PRIV-SELFDESTRUCT",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1
+    }
+  ],
+  "mismatches": [
+    "hard_reentrancy_cross_function.sol: missed CW-VUL-REENT",
+    "hard_trusted_receiver.sol: unexpected CW-VUL-REENT"
+  ],
+  "caveat": "Synthetic corpus written by the rule authors; results are optimistic and say nothing about real-world precision/recall."
+}
