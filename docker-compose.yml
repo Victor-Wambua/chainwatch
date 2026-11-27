@@ -1,0 +1,15 @@
+# NOT RUN on the development machine (no Docker). Staging template only.
+services:
+  chainwatch:
+    build: .
+    ports: ["4480:4480"]
+    env_file: .env            # copy .env.example to .env and set CW_SESSION_SECRET; never commit .env
+    volumes: ["chainwatch-data:/data"]
+    restart: unless-stopped
+  # Target for a future Postgres adapter. The current build uses SQLite (node:sqlite) and does NOT connect to this service.
+  postgres:
+    profiles: ["postgres-future"]
+    image: postgres:17
+    environment: { POSTGRES_DB: chainwatch, POSTGRES_USER: chainwatch, POSTGRES_PASSWORD: "${CW_PG_PASSWORD:?set in .env}" }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes: { chainwatch-data: {}, pgdata: {} }
