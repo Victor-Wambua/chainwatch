@@ -28,6 +28,24 @@
     var cur = document.documentElement.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     var next = cur === 'dark' ? 'light' : 'dark'; applyTheme(next); try { localStorage.setItem('cw-theme', next); } catch (x) {}
   });
+  // keyboard access to horizontally scrolling tables: a scroll region must be focusable and named; add a visible hint
+  function scrollRegions() {
+    document.querySelectorAll('.tw').forEach(function (el, i) {
+      var over = el.scrollWidth > el.clientWidth + 1;
+      var cap = el.querySelector('caption'); var h = el.previousElementSibling;
+      if (over && !el.hasAttribute('tabindex')) {
+        el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', (cap ? cap.textContent : (h && /^H[1-6]$/.test(h.tagName) ? h.textContent : 'Table')) + ' (scrolls sideways)');
+        var p = document.createElement('p'); p.className = 'scroll-hint'; p.id = 'sh' + i; p.textContent = 'This table is wider than the screen. Scroll sideways to see every column.';
+        el.parentNode.insertBefore(p, el);
+      }
+    });
+  }
+  scrollRegions(); window.addEventListener('resize', scrollRegions);
+  // printed reports include the collapsed "Evidence and limits" text; restore the previous state afterwards
+  var opened = [];
+  window.addEventListener('beforeprint', function () { opened = []; document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; opened.push(d); }); });
+  window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
   // client-side early warning for secret-looking input. The server enforces the same rule and never stores the value.
   function looksSecret(v) {
     v = (v || '').trim();

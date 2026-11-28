@@ -1,5 +1,5 @@
 /** Starts ChainWatch on the synthetic fixture chain with throw-away local test accounts for the Playwright suite. */
-import { rmSync } from 'node:fs';
+import { rmSync, writeFileSync } from 'node:fs';
 import { serve } from '@hono/node-server';
 import { loadConfig } from '../src/config.ts';
 import { createContext } from '../src/context.ts';
@@ -19,6 +19,7 @@ for (const [email, role] of [['e2e-researcher@example.test', 'researcher'], ['e2
 const admin = await auth.register(ctx, 'e2e-admin@example.test', E2E_PASSWORD, 'platform_admin');
 const secret = auth.beginTotp(ctx, admin.user!.id);
 auth.confirmTotp(ctx, admin.user!.id, (await import('../src/security/password.ts')).totpAt(secret, Date.now()));
+writeFileSync('data/e2e-admin-totp.txt', secret); // lets the browser suite sign in as the admin deterministically
 console.log(JSON.stringify({ e2eAdminTotpSecret: secret })); // local throw-away secret for the test run only
 const app = createApp(ctx, { log: () => {} });
 serve({ fetch: app.fetch, port: cfg.port, hostname: '127.0.0.1' });
